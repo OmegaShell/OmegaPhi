@@ -1,0 +1,24 @@
+name: OmegaPhi migration verification
+on:
+  push:
+    branches: ['migration/firebase-free']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund playwright
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+
