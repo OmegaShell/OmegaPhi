@@ -1,0 +1,8 @@
+# OmegaPhi — Firebase-free migration candidate
+Source recovered from the original app. Existing browser keys (hesabdar_*) remain compatible. Firebase SDK and simulated cloud/login flags removed. The browser stores all seven data categories locally, duplicates each saved state in IndexedDB, keeps daily snapshots and the previous snapshot, and attempts encrypted folder backup automatically when permission is granted. The portable encrypted backup uses PBKDF2-SHA256 (600,000 iterations) and AES-GCM-256 with random salt/nonces. Folder writes are verified by reading back. Nothing is uploaded by this code.
+ 
+This is a migration branch, not a released version. Keep existing deployment/origins unchanged until a real-browser migration and restore test succeeds. Never clear the old browser storage, delete Firebase data, or assume missing remote documents are empty. Browser site data can be erased and folder access may require renewal; mobile/Safari do not generally support the directory picker. No multi-device synchronization, remote account access, or background sync is implemented yet. An independent backup destination must be selected before production migration.
+ 
+Build: bun install; bun run build. Unit tests: bun test. Build verified using the original locally installed dependencies, because fresh dependency resolution was slow; verify clean install reproducibility before release.
+ 
+Before deploying: export each old browser's JSON backup, verify the existing ledger and balances, test restoration to an isolated browser profile, validate old Firebase data via authorized project access if it exists, and confirm the backup destination and permissions. No actual financial data was copied into this branch.
