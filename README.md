@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/omega-phi.svg" alt="OmegaPhi logo" width="120" />
+</p>
+
 # Omega Phi (Ω.Φ)
 
 Accounting interface within the Omega ecosystem.
