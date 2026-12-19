@@ -3,9 +3,8 @@
 </p>
 
 <!-- omega-product-overview -->
-# Ω.Φ — OmegaPhi
-
-### Blockchain Payments & Accounting
+<h1 align="center">Ω.Φ — OmegaPhi</h1>
+<p align="center"><strong>Blockchain Payments &amp; Accounting</strong></p>
 
 OmegaPhi is the financial management layer of OmegaShell, designed to connect blockchain transactions with accounting, payment and financial reporting workflows.
 
@@ -32,12 +31,10 @@ Derived from the existing Omega accounting interface prototype.
 
 [OmegaShell ecosystem](https://github.com/OmegaShell)
 
----
+
 <!-- end omega-product-overview -->
 
-# Omega Phi (Ω.Φ)
-
-Accounting interface within the Omega ecosystem.
+## Prototype access
 
 Static accounting interface prototype. Serve the repository with a local static web server.
 
