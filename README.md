@@ -8,27 +8,23 @@
 
 OmegaPhi manages customer accounts, credits, service pricing, usage metering, billing and financial reconciliation across Omega products.
 
-<!-- omega-readiness-v1 -->
+<!-- omega-maturity-v2 -->
 
 ## Development at a glance
 
-**Financial proof of concept** · ■■■□□ **3/5** · updated 2026-12-21
+<img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — Financial application prototype
 
-Existing accounting interface and isolated SQLite reservation/billing tests; OpenMeter selected, actual integration pending.
+Accounting UI and isolated SQLite proof of concept tested; real OpenMeter integration and service API remain pending.
 
 **Source strategy:** [Pinned OpenMeter source](https://github.com/OmegaShell/OmegaPhi/tree/source-collection/sources). [OmegaPhi-OpenMeter](https://github.com/OmegaShell/OmegaPhi-OpenMeter)
 
-**Next release gate:** Deploy and test an isolated OpenMeter integration using synthetic accounts and settlement events.
+**Next step:** Deploy and test an isolated OpenMeter integration using synthetic accounts and settlement events.
 
-<details><summary>How to read readiness</summary>
+**Commercial launch:** separate product-owner acceptance; not certified by this review.
 
-Readiness gates: 1. scope defined · 2. source baseline recorded · 3. runnable prototype demonstrated · 4. connected R&D acceptance · 5. launch acceptance. The bar counts evidenced sequential gates, not percentage of work or a delivery forecast.
+[Six-stage maturity model](https://github.com/OmegaShell#six-stage-product-maturity) · Updated 2026-12-21
 
-R&D publication on rpcnode.ir is independent of commercial deployment approval.
-
-</details>
-
-<!-- end omega-readiness-v1 -->
+<!-- end omega-maturity-v2 -->
 
 ## Capabilities & Development Goals
 
