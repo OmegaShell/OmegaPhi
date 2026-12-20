@@ -14,7 +14,7 @@ OmegaPhi manages customer accounts, credits, service pricing, usage metering, bi
 
 <img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/maturity-3.svg" width="156" alt="Application — 3/6"/> **Application · 3/6** — Financial application prototype
 
-Accounting UI and isolated SQLite proof of concept tested; real OpenMeter integration and service API remain pending.
+Accounting UI and isolated SQLite proof of concept tested. Existing chat market radar reads market data, not customer credit, account ledgers or invoices from OmegaPhi. No OpenMeter tool or working Phi billing integration was verified.
 
 **Source strategy:** [Pinned OpenMeter source](https://github.com/OmegaShell/OmegaPhi/tree/source-collection/sources). [OmegaPhi-OpenMeter](https://github.com/OmegaShell/OmegaPhi-OpenMeter)
 
