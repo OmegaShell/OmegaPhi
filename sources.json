@@ -1,0 +1,15 @@
+{
+  "product": "OmegaPhi",
+  "sources": [
+    {
+      "name": "OpenMeter",
+      "upstream": "https://github.com/openmeterio/openmeter",
+      "fork": "https://github.com/OmegaShell/OmegaPhi-OpenMeter",
+      "branch": "main",
+      "commit": "f8ddcfcf781b0a316ecae8206ed67cbec92ad60a",
+      "github_license": "Apache-2.0",
+      "status": "candidate",
+      "path": "sources/OpenMeter"
+    }
+  ]
+}

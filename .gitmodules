@@ -1,0 +1,3 @@
+[submodule "sources/OpenMeter"]
+	path = sources/OpenMeter
+	url = https://github.com/OmegaShell/OmegaPhi-OpenMeter.git
