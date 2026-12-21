@@ -18,3 +18,9 @@ Set OPENMETER_URL to the trusted HTTPS origin without /api/v1 and inject OPENMET
 Configure OpenMeter SUM meters on type omega.ai.request.v1 with value properties $.requests, $.input, $.output and $.cost grouped by $.model, $.service and $.status. Optional counters tools, rpc, mcp and storage_bytes require measurements from the caller. Compare aggregated UTC event-time windows by subject with stored events. Acknowledgement does not prove aggregation. Verify on a dedicated test tenant. Never export production identifiers into a test tenant.
 
 Tests exercise SQLite concurrency, subject checks, rollback of failed usage, duplicate handling and mocked HTTP retries. Live OpenMeter, real provider costs, paid entitlement checks, subscriptions, invoices and tariff management remain unverified or absent. Use OpenMeter's own billing and entitlement APIs before enabling paid traffic.
+
+## Live lab update
+
+OmegaPhi-OpenMeter quickstart/docker-compose.yaml, quickstart/config.yaml and docker-compose.base.yaml are inputs to lab/configure.py. Copy them as docker-compose.yaml, config.yaml and base.yaml in a private directory. Generate meter.yaml and meter-config.yaml there. The lab uses Compose project omega03 with loopback ingestion on 18503, Kafka, Redis, ClickHouse, Postgres, sink, balance and billing workers. Tested OpenMeter image digest sha256:cff7bd9e8b6c2389a45bbacd2466fd56b5a5369fae307992c18198de3a242646. Keep this API isolated. Default quickstart database credentials must never be deployed publicly.
+
+omega03-export.timer exports the ledger every 15 seconds. Compare GET /api/v1/meters/omega_requests/query?groupBy=subject with completed counts. A real SUM meter verified the two principals. SQLite enforces 100 trial requests plus one optional 10-unit grant. OpenMeter does not issue the trial balance. No purchase, payment processor, paid subscription or invoice generation was tested. The billing workers running does not establish paid billing readiness.

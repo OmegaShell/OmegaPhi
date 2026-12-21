@@ -33,7 +33,9 @@ def summary(db, user):
                                 WHERE subject=? GROUP BY status""", (user,)))
     used = counts.get("complete", 0)
     held = counts.get("held", 0)
-    return dict(balance=max(0, int(os.getenv("PHI_QUOTA", "100")) - used - held),
+    db.execute("CREATE TABLE IF NOT EXISTS trial_credit(subject TEXT PRIMARY KEY, added TEXT)")
+    credit = 10 if db.execute("SELECT 1 FROM trial_credit WHERE subject=?", (user,)).fetchone() else 0
+    return dict(balance=max(0, int(os.getenv("PHI_QUOTA", "100")) + credit - used - held),
                 usage=used, held=held, failed=counts.get("failed", 0))
 
 
@@ -91,7 +93,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def flush():
     """Export a bounded batch. Replays after interruption keep CloudEvent source/id."""
     base = os.environ["OPENMETER_URL"].rstrip("/")
-    if not base.startswith("https://"):
+    if not base.startswith("https://") and not (os.getenv("OMEGA_LOOPBACK") == "1" and base == "http://127.0.0.1:18503"):
         raise ValueError("HTTPS required")
     headers = {"Content-Type": "application/cloudevents+json",
                "Authorization": "Bearer " + os.environ["OPENMETER_TOKEN"]}
@@ -112,3 +114,16 @@ def flush():
 
 if __name__ == "__main__":
     print(flush())
+
+
+def statement(user, claim=False):
+    with transaction() as db:
+        totals = summary(db, user)
+        if claim and os.getenv('OMEGA_LOOPBACK') == '1':
+            db.execute("INSERT OR IGNORE INTO trial_credit VALUES (?,?)", (user, now()))
+            totals = summary(db, user)
+        grant = db.execute("SELECT added FROM trial_credit WHERE subject=?", (user,)).fetchone()
+        events = db.execute("""SELECT opened,model,status,exported FROM ai_requests
+            WHERE subject=? ORDER BY rowid DESC LIMIT 15""", (user,)).fetchall()
+        return dict(**totals, grant=grant and grant[0], events=events,
+                    plan='OmegaLab', invoices=[], payments=[])

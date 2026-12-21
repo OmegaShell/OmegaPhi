@@ -51,3 +51,9 @@ class Billing(unittest.TestCase):
             events = [json.loads(call.args[0].data) for call in send.call_args_list]
             self.assertEqual(events[0], events[1])
             self.assertEqual(events[-1]["data"]["input"], 7)
+
+    @patch.dict(os.environ, OMEGA_LOOPBACK='1')
+    def test_trial_credit(self):
+        self.assertEqual(phi.statement('a',True)['balance'],11)
+        self.assertEqual(phi.statement('a',True)['balance'],11)
+        self.assertEqual(phi.statement('b')['balance'],1)
